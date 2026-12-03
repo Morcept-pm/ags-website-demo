@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archives | AGS</title>
+  <meta name="description" content="Selected footwear projects — design, development and manufacturing by AGS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/img/ags-logo-trim.png">
+</head>
+<body>
+
+<a class="visually-hidden" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="AGS — Home">
+      <img class="logo-color" src="assets/img/ags-logo-trim.png" alt="AGS Aggressive Global Sourcing" width="997" height="416"><img class="logo-white" src="assets/img/ags-logo-white.png" alt="" width="997" height="416" aria-hidden="true">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="archives.html" aria-current="page">Archives</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Mobile">
+    <a href="archives.html">Archives</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="mobile-meta">AGS — Footwear Design, Development &amp; Manufacturing</div>
+</div>
+
+<main id="main">
+  <section class="page-hero page-hero--short">
+    <img src="https://images.unsplash.com/photo-1544441892-794166f1e3be?auto=format&fit=crop&w=2400&q=80" alt="Pair of white leather sneakers on a dark surface" fetchpriority="high" style="object-position:center 45%">
+    <div class="wrap page-hero__grid">
+      <h1 class="display">Archives</h1>
+      <p>A selection of footwear developed from concept to production — across lifestyle, athletic, boots and leather categories.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:clamp(24px, 3vw, 40px)">
+    <div class="wrap">
+      <div class="filters" role="toolbar" aria-label="Filter by category" id="filters"></div>
+      <div class="archive-grid" id="archive-grid"></div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="cta__media"><img src="https://images.unsplash.com/photo-1768550005901-db341b8f0550?auto=format&fit=crop&w=2200&q=80" alt="Craftsman working on a shoe at a workshop bench" loading="lazy" style="object-position:center 50%"></div>
+    <div class="wrap cta__inner">
+      <h2 class="display reveal" id="cta-title">Have a project in mind?</h2>
+      <p class="reveal">Let's bring your footwear ideas to life — from the first sketch to production.</p>
+      <a class="btn btn--light reveal" href="contact.html">Get in touch <svg class="arrow" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img src="assets/img/ags-logo-trim.png" alt="AGS Aggressive Global Sourcing" width="997" height="416" loading="lazy">
+        <p>AGS / 華新全球發展有限公司<br>Footwear design, development &amp; manufacturing.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="archives.html">Archives</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__col footer__col--wide">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="contact.html">Send an inquiry</a></li>
+          <li><a href="mailto:?subject=Footwear%20project%20inquiry%20%E2%80%94%20AGS">Email us</a></li>
+        </ul>
+        <p class="footer__note">Email address to be confirmed by AGS.</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span data-year>2026</span> AGS / 華新全球發展有限公司. All rights reserved.</span>
+      <span class="demo-note">Design demo v2 — imagery for presentation only</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/works.js"></script>
+<script>
+  (function () {
+    var grid = document.getElementById('archive-grid');
+    var filters = document.getElementById('filters');
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+
+    grid.innerHTML = AGS_WORKS.map(function (w, i) {
+      return '<a class="archive-item reveal" data-cat="' + w.cat + '" href="project.html?id=' + w.id + '">' +
+        '<div class="frame"><img src="' + AGS_IMG(w.img, 1400) + '" alt="' + w.title + '" loading="lazy" style="object-position:' + w.pos + '"></div>' +
+        '<div class="caption"><span class="t"><span class="idx">' + pad(i + 1) + '</span>' + w.title + '</span><span class="c">' + w.cat + '</span></div></a>';
+    }).join('');
+
+    var cats = ['All'].concat(AGS_CATEGORIES);
+    filters.innerHTML = cats.map(function (c, i) {
+      var n = c === 'All' ? AGS_WORKS.length : AGS_WORKS.filter(function (w) { return w.cat === c; }).length;
+      return '<button type="button" data-filter="' + c + '" class="' + (i === 0 ? 'is-active' : '') + '" aria-pressed="' + (i === 0) + '">' + c + '<sup>' + n + '</sup></button>';
+    }).join('') + '<span class="count" id="count">' + AGS_WORKS.length + ' projects</span>';
+
+    filters.addEventListener('click', function (e) {
+      var btn = e.target.closest('button');
+      if (!btn) return;
+      var f = btn.getAttribute('data-filter');
+      filters.querySelectorAll('button').forEach(function (b) {
+        var on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on));
+      });
+      var shown = 0;
+      grid.querySelectorAll('.archive-item').forEach(function (it) {
+        var match = f === 'All' || it.getAttribute('data-cat') === f;
+        it.classList.toggle('is-hidden', !match);
+        if (match) { shown++; it.classList.add('is-in'); }
+      });
+      document.getElementById('count').textContent = shown + ' projects';
+    });
+  })();
+</script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

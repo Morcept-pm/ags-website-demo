@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | AGS</title>
+  <meta name="description" content="Have a footwear project in mind? Contact AGS — footwear design, development and manufacturing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/img/ags-logo-trim.png">
+</head>
+<body>
+
+<a class="visually-hidden" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="AGS — Home">
+      <img class="logo-color" src="assets/img/ags-logo-trim.png" alt="AGS Aggressive Global Sourcing" width="997" height="416"><img class="logo-white" src="assets/img/ags-logo-white.png" alt="" width="997" height="416" aria-hidden="true">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="archives.html">Archives</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Mobile">
+    <a href="archives.html">Archives</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="mobile-meta">AGS — Footwear Design, Development &amp; Manufacturing</div>
+</div>
+
+<main id="main">
+  <section class="page-hero page-hero--short">
+    <img src="https://images.unsplash.com/photo-1477517787936-70ba786643fd?auto=format&fit=crop&w=2400&q=80" alt="Hands shaping a footwear form with a carving tool" fetchpriority="high" style="object-position:center 45%">
+    <div class="wrap page-hero__grid">
+      <h1 class="display">Contact</h1>
+      <p>Have a footwear project in mind? Let's bring your ideas to life.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap contact">
+      <div class="contact__intro reveal">
+        <h2 class="display">Start a conversation.</h2>
+        <p>Tell us about your project — the product, where it is today and where you would like to take it. From a first idea to a production-ready pair, we'll get back to you.</p>
+        <dl class="contact__meta">
+          <div><dt>Email</dt><dd>To be confirmed by AGS</dd></div>
+          <div><dt>Services</dt><dd>Innovation · Design · Development · Sourcing · Manufacturing</dd></div>
+        </dl>
+      </div>
+
+      <div class="contact__form reveal">
+        <form id="contact-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+              <p class="field__error" id="e-name">Please enter your name.</p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+              <p class="field__error" id="e-email">Please enter a valid email address.</p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="f-source">How did you find us <span class="req" aria-hidden="true">*</span></label>
+              <select id="f-source" name="source" required aria-describedby="e-source" class="is-placeholder">
+                <option value="">Please select</option>
+                <option>Search engine</option>
+                <option>Social media</option>
+                <option>Trade show or exhibition</option>
+                <option>Referral</option>
+                <option>Other</option>
+              </select>
+              <p class="field__error" id="e-source">Please choose an option.</p>
+            </div>
+            <div class="field field--full">
+              <label for="f-subject">Subject <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-subject" name="subject" type="text" required aria-describedby="e-subject">
+              <p class="field__error" id="e-subject">Please add a subject.</p>
+            </div>
+            <div class="field field--full">
+              <label for="f-message">Message <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="f-message" name="message" rows="6" required aria-describedby="e-message"></textarea>
+              <p class="field__error" id="e-message">Please write a short message.</p>
+            </div>
+          </div>
+          <div class="form-foot">
+            <p class="form-note"><span aria-hidden="true">*</span> Required fields</p>
+            <button class="btn btn--dark" type="submit">Send message <svg class="arrow" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          </div>
+        </form>
+
+        <div class="form-success" id="form-success" tabindex="-1" hidden>
+          <h3 class="display">Thank you.</h3>
+          <p>Your message is ready. We'll be in touch soon.</p>
+          <p class="form-note">Demo only — this form is not yet connected to an inbox, so nothing has been sent.</p>
+          <button class="link-arrow" type="button" id="form-reset">Send another message <svg class="arrow" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img src="assets/img/ags-logo-trim.png" alt="AGS Aggressive Global Sourcing" width="997" height="416" loading="lazy">
+        <p>AGS / 華新全球發展有限公司<br>Footwear design, development &amp; manufacturing.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="archives.html">Archives</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__col footer__col--wide">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="contact.html">Send an inquiry</a></li>
+          <li><a href="mailto:?subject=Footwear%20project%20inquiry%20%E2%80%94%20AGS">Email us</a></li>
+        </ul>
+        <p class="footer__note">Email address to be confirmed by AGS.</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span data-year>2026</span> AGS / 華新全球發展有限公司. All rights reserved.</span>
+      <span class="demo-note">Design demo v2 — imagery for presentation only</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+  (function () {
+    var form = document.getElementById('contact-form');
+    var success = document.getElementById('form-success');
+    var source = document.getElementById('f-source');
+    var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    var syncSelect = function () { source.classList.toggle('is-placeholder', !source.value); };
+    source.addEventListener('change', syncSelect);
+
+    var check = function (el) {
+      var v = el.value.trim();
+      var ok = !el.required || v !== '';
+      if (ok && el.type === 'email' && v) ok = emailRe.test(v);
+      el.closest('.field').classList.toggle('is-error', !ok);
+      el.setAttribute('aria-invalid', String(!ok));
+      return ok;
+    };
+
+    // Validate a field once the visitor leaves it, then live while they fix it
+    form.querySelectorAll('[required]').forEach(function (el) {
+      el.addEventListener('blur', function () { if (el.value.trim() !== '') check(el); });
+      el.addEventListener('input', function () { if (el.closest('.field').classList.contains('is-error')) check(el); });
+      el.addEventListener('change', function () { if (el.closest('.field').classList.contains('is-error')) check(el); });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var firstBad = null;
+      form.querySelectorAll('[required]').forEach(function (el) {
+        if (!check(el) && !firstBad) firstBad = el;
+      });
+      if (firstBad) { firstBad.focus(); return; }
+      // Demo: no backend yet. Show the confirmation state.
+      form.hidden = true;
+      success.hidden = false;
+      success.focus();
+    });
+
+    document.getElementById('form-reset').addEventListener('click', function () {
+      form.reset(); syncSelect();
+      form.querySelectorAll('.field').forEach(function (f) { f.classList.remove('is-error'); });
+      form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+      success.hidden = true; form.hidden = false;
+      document.getElementById('f-name').focus();
+    });
+  })();
+</script>
+</body>
+</html>
