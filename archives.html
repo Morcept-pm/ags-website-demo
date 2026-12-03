@@ -101,11 +101,12 @@
   (function () {
     var grid = document.getElementById('archive-grid');
     var filters = document.getElementById('filters');
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
 
-    grid.innerHTML = AGS_WORKS.map(function (w) {
+    grid.innerHTML = AGS_WORKS.map(function (w, i) {
       return '<a class="archive-item reveal" data-cat="' + w.cat + '" href="project.html?id=' + w.id + '">' +
         '<div class="frame"><img src="' + AGS_IMG(w.img, 1400) + '" alt="' + w.title + '" loading="lazy" style="object-position:' + w.pos + '"></div>' +
-        '<div class="caption"><span class="t">' + w.title + '</span><span class="c">' + w.cat + '</span></div></a>';
+        '<div class="caption"><span class="t"><span class="idx">' + pad(i + 1) + '</span>' + w.title + '</span><span class="c">' + w.cat + '</span></div></a>';
     }).join('');
 
     var cats = ['All'].concat(AGS_CATEGORIES);
