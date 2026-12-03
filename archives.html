@@ -101,19 +101,17 @@
   (function () {
     var grid = document.getElementById('archive-grid');
     var filters = document.getElementById('filters');
-    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
 
-    grid.innerHTML = AGS_WORKS.map(function (w, i) {
+    grid.innerHTML = AGS_WORKS.map(function (w) {
       return '<a class="archive-item reveal" data-cat="' + w.cat + '" href="project.html?id=' + w.id + '">' +
         '<div class="frame"><img src="' + AGS_IMG(w.img, 1400) + '" alt="' + w.title + '" loading="lazy" style="object-position:' + w.pos + '"></div>' +
-        '<div class="caption"><span class="t"><span class="idx">' + pad(i + 1) + '</span>' + w.title + '</span><span class="c">' + w.cat + '</span></div></a>';
+        '<div class="caption"><span class="t">' + w.title + '</span><span class="c">' + w.cat + '</span></div></a>';
     }).join('');
 
     var cats = ['All'].concat(AGS_CATEGORIES);
     filters.innerHTML = cats.map(function (c, i) {
-      var n = c === 'All' ? AGS_WORKS.length : AGS_WORKS.filter(function (w) { return w.cat === c; }).length;
-      return '<button type="button" data-filter="' + c + '" class="' + (i === 0 ? 'is-active' : '') + '" aria-pressed="' + (i === 0) + '">' + c + '<sup>' + n + '</sup></button>';
-    }).join('') + '<span class="count" id="count">' + AGS_WORKS.length + ' projects</span>';
+      return '<button type="button" data-filter="' + c + '" class="' + (i === 0 ? 'is-active' : '') + '" aria-pressed="' + (i === 0) + '">' + c + '</button>';
+    }).join('');
 
     filters.addEventListener('click', function (e) {
       var btn = e.target.closest('button');
@@ -122,13 +120,11 @@
       filters.querySelectorAll('button').forEach(function (b) {
         var on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on));
       });
-      var shown = 0;
       grid.querySelectorAll('.archive-item').forEach(function (it) {
         var match = f === 'All' || it.getAttribute('data-cat') === f;
         it.classList.toggle('is-hidden', !match);
-        if (match) { shown++; it.classList.add('is-in'); }
+        if (match) it.classList.add('is-in');
       });
-      document.getElementById('count').textContent = shown + ' projects';
     });
   })();
 </script>
