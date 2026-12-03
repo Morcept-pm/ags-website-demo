@@ -4,6 +4,8 @@
 
 本機預覽伺服器（選用）：`node .claude/serve.js 5173` → http://localhost:5173
 
+線上預覽：https://ags-website-demo.vercel.app（Vercel 團隊 Morcept Design Ltd，連結 GitHub `Morcept-pm/ags-website-demo`，推送到 `main` 即自動部署；`.claude/` 已用 `.vercelignore` 排除）
+
 ## 頁面
 
 | 檔案 | 內容 |
